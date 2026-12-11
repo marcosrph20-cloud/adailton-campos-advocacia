@@ -11,11 +11,15 @@ Site de uma página só: `index.html`, `css/estilo.css` e `js/main.js`.
 | Trajetória do advogado e OAB | `index.html`, seção Sobre |
 | Foto do advogado | substituir `img/adailton-campos.jpg` (uma versão maior deixa a foto mais nítida) |
 
-## O que ainda falta
+## Publicação
 
-| O quê | Onde |
-|---|---|
-| Endereço do site (domínio) | `index.html`, tags `canonical`, `og:url` e o bloco `ld+json` |
+O site está no ar em https://marcosrph20-cloud.github.io/adailton-campos-advocacia/
+(GitHub Pages, a partir da branch `main` do repositório
+https://github.com/marcosrph20-cloud/adailton-campos-advocacia).
+
+Para atualizar: altere os arquivos, faça commit e `git push`. O site muda em um ou dois minutos.
+
+Se ligar um domínio próprio, troque o endereço em `index.html` nas tags `canonical`, `og:url` e no bloco `ld+json`.
 
 ## Ver no computador
 
