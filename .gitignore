@@ -1,0 +1,4 @@
+# configurações locais do editor/Claude
+.claude/
+Thumbs.db
+desktop.ini
