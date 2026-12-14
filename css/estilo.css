@@ -324,26 +324,31 @@ img { max-width: 100%; height: auto; display: block; }
   border-left: 1px solid var(--ouro);
 }
 
-/* Fachada desenhada em traço */
-.heroi__desenho {
+/* Foto da abertura, com moldura dourada deslocada */
+.heroi__foto {
+  position: relative;
+  margin: 0;
   width: 100%;
-  max-width: 500px;
+  max-width: 540px;
   justify-self: end;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
-.heroi__desenho .traco path { stroke: var(--ouro); stroke-width: 1.6; }
-.heroi__desenho .cota path { stroke: var(--ouro-escuro); stroke-width: 1; }
-.heroi__desenho .impacto path { stroke: var(--ouro-claro); stroke-width: 1.6; }
-
-.js .heroi__desenho path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: desenhar 1.6s var(--suave) forwards;
-  animation-delay: calc(var(--d) + .3s);
+.heroi__foto::before {
+  content: "";
+  position: absolute;
+  inset: -16px 16px 16px -16px;
+  border: 1px solid var(--linha-forte);
 }
-.js .heroi__desenho .impacto path { animation-duration: .5s; }
+.heroi__foto img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: 35% 60%;
+}
+.js .heroi__foto {
+  opacity: 0;
+  animation: surgir 1.2s var(--suave) .35s forwards;
+}
 .js .heroi__texto > * {
   opacity: 0;
   transform: translateY(14px);
@@ -354,7 +359,6 @@ img { max-width: 100%; height: auto; display: block; }
 .js .heroi__texto > :nth-child(4) { animation-delay: .45s; }
 .js .heroi__texto > :nth-child(5) { animation-delay: .6s; }
 
-@keyframes desenhar { to { stroke-dashoffset: 0; } }
 @keyframes surgir { to { opacity: 1; } }
 @keyframes entrar { to { opacity: 1; transform: none; } }
 
@@ -774,16 +778,8 @@ img { max-width: 100%; height: auto; display: block; }
   body.menu-aberto { overflow: hidden; }
 
   .heroi__interno { grid-template-columns: 1fr; }
-  .heroi__desenho {
-    position: absolute;
-    right: -12%;
-    top: 50%;
-    width: 75%;
-    max-width: 440px;
-    transform: translateY(-50%);
-    opacity: .22;
-    z-index: 1;
-  }
+  .heroi__foto { justify-self: start; max-width: 620px; margin: .5rem 0 0 16px; }
+  .heroi__foto img { aspect-ratio: 16 / 10; }
 
   .sobre, .ajuda, .duvidas { grid-template-columns: 1fr; }
   .sobre__retrato { max-width: 420px; }
@@ -795,7 +791,8 @@ img { max-width: 100%; height: auto; display: block; }
   .marca__monograma { height: 40px; }
   .marca__nome { font-size: 1.05rem; }
   .heroi { padding-top: calc(var(--topo) + 1.75rem); }
-  .heroi__desenho { top: 28%; right: -25%; width: 100%; }
+  .heroi__foto::before { inset: -10px 10px 10px -10px; }
+  .heroi__foto { margin-left: 10px; }
   .heroi__acoes .btn { width: 100%; justify-content: center; }
   .servicos { grid-template-columns: 1fr; }
   .modalidades, .etapas { grid-template-columns: 1fr; }
