@@ -13,8 +13,8 @@ Site de uma página só: `index.html`, `css/estilo.css` e `js/main.js`.
 
 ## Publicação
 
-O site está no ar em https://marcosrph20-cloud.github.io/adailton-campos-advocacia/
-(GitHub Pages, a partir da branch `main` do repositório
+O site está no ar em https://www.adailtoncamposadvocacia.com.br/
+(Vercel, a partir da branch `main` do repositório
 https://github.com/marcosrph20-cloud/adailton-campos-advocacia).
 
 Para atualizar: altere os arquivos, faça commit e `git push`. O site muda em um ou dois minutos.
