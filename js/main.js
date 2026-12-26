@@ -13,6 +13,9 @@ const WHATSAPP_MENSAGEM =
 (function () {
   "use strict";
 
+  /* libera os efeitos de entrada do CSS */
+  document.documentElement.classList.add("pronto");
+
   /* ---------- Links do WhatsApp ---------- */
   const linkWhatsapp =
     "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(WHATSAPP_MENSAGEM);
@@ -35,6 +38,77 @@ const WHATSAPP_MENSAGEM =
   }
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
+
+  /* ---------- Títulos: palavras surgem uma a uma ---------- */
+  function separarPalavras(titulo) {
+    const palavras = [];
+    const textos = [];
+    const leitor = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT);
+    while (leitor.nextNode()) textos.push(leitor.currentNode);
+
+    textos.forEach(function (no) {
+      const partes = document.createDocumentFragment();
+      no.textContent.split(/(\s+)/).forEach(function (parte) {
+        if (!parte) return;
+        if (!parte.trim()) { partes.append(parte); return; }
+        const span = document.createElement("span");
+        span.className = "palavra";
+        span.textContent = parte;
+        palavras.push(span);
+        partes.append(span);
+      });
+      no.replaceWith(partes);
+    });
+    return palavras;
+  }
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    /* Abertura: começa sozinha ao carregar a página */
+    const tituloHeroi = document.getElementById("titulo-heroi");
+    separarPalavras(tituloHeroi).forEach(function (palavra, i) {
+      palavra.style.animationDelay = i * 0.09 + "s";
+    });
+    tituloHeroi.classList.add("em-palavras");
+
+    /* Seções: acompanham a rolagem, para baixo e para cima */
+    const titulos = Array.from(document.querySelectorAll(".revelar > h2")).map(function (h2) {
+      h2.classList.add("em-palavras");
+      h2.parentElement.classList.add("revelar--titulo");
+      return { h2: h2, palavras: separarPalavras(h2) };
+    });
+
+    const SOBREPOSICAO = 2; /* quantas palavras surgem ao mesmo tempo */
+    let agendado = false;
+
+    function pintarTitulos() {
+      agendado = false;
+      const altura = window.innerHeight;
+      const restante = document.documentElement.scrollHeight - altura - window.scrollY;
+      const topos = titulos.map(function (t) { return t.h2.getBoundingClientRect().top; });
+
+      titulos.forEach(function (t, n) {
+        const inicio = altura * 0.95;
+        /* perto do fim da página o título pode não subir até o ponto ideal */
+        const fim = Math.min(inicio - 1, Math.max(altura * 0.55, topos[n] - restante));
+        const progresso = (inicio - topos[n]) / (inicio - fim);
+        const passos = t.palavras.length - 1 + SOBREPOSICAO;
+        t.palavras.forEach(function (palavra, i) {
+          const v = Math.min(1, Math.max(0, (progresso * passos - i) / SOBREPOSICAO));
+          palavra.style.opacity = v.toFixed(3);
+          palavra.style.transform = v === 1 ? "none" : "translateY(" + ((1 - v) * 0.35).toFixed(3) + "em)";
+        });
+      });
+    }
+    function agendarTitulos() {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(pintarTitulos);
+    }
+    window.addEventListener("scroll", agendarTitulos, { passive: true });
+    window.addEventListener("resize", agendarTitulos);
+    window.addEventListener("load", agendarTitulos);
+    pintarTitulos();
+  }
 
   /* ---------- Menu no celular ---------- */
   const botao = document.querySelector(".menu-botao");

@@ -354,6 +354,14 @@ img { max-width: 100%; height: auto; display: block; }
   transform: translateY(14px);
   animation: entrar .9s var(--suave) forwards;
 }
+/* a espera só vale se o main.js não carregar; com ele, quem anima são as palavras */
+.js .heroi h1 { animation-delay: 1.5s; }
+.js .heroi h1.em-palavras { opacity: 1; transform: none; animation: none; }
+.js .heroi h1 .palavra {
+  opacity: 0;
+  transform: translateY(.35em);
+  animation: entrar .8s var(--suave) forwards;
+}
 .js .heroi__texto > :nth-child(2) { animation-delay: .15s; }
 .js .heroi__texto > :nth-child(3) { animation-delay: .3s; }
 .js .heroi__texto > :nth-child(4) { animation-delay: .45s; }
@@ -733,12 +741,21 @@ img { max-width: 100%; height: auto; display: block; }
 .flutuante:hover { background: var(--ouro-claro); }
 
 /* ---------- Entrada ao rolar ---------- */
-.js .revelar {
+/* "pronto" é colocado pelo main.js: se ele não carregar, nada fica escondido */
+.pronto .revelar {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity .9s var(--suave), transform .9s var(--suave);
 }
-.js .revelar.visivel { opacity: 1; transform: none; }
+.pronto .revelar.visivel { opacity: 1; transform: none; }
+
+/* Títulos que surgem palavra por palavra (js/main.js): o bloco fica visível
+   e só os outros itens dele entram com o efeito comum */
+.palavra { display: inline-block; }
+.pronto .revelar--titulo { opacity: 1; transform: none; }
+.pronto .revelar--titulo:not(.visivel) > :not(.em-palavras) { opacity: 0; }
+.pronto .revelar--titulo.visivel > :not(.em-palavras) { animation: subir .9s var(--suave); }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } }
 .servicos .revelar:nth-child(2), .etapas .revelar:nth-child(2) { transition-delay: .08s; }
 .servicos .revelar:nth-child(3), .etapas .revelar:nth-child(3) { transition-delay: .16s; }
 .servicos .revelar:nth-child(4), .etapas .revelar:nth-child(4) { transition-delay: .24s; }
@@ -816,5 +833,7 @@ img { max-width: 100%; height: auto; display: block; }
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
   }
-  .js .revelar { opacity: 1; transform: none; }
+  .pronto .revelar,
+  .pronto .revelar--titulo:not(.visivel) > :not(.em-palavras) { opacity: 1; transform: none; }
+  .palavra { opacity: 1 !important; transform: none !important; }
 }
