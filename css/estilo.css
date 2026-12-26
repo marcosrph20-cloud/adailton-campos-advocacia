@@ -541,7 +541,8 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--pedra);
   font-size: .96rem;
 }
-.secao .aviso { max-width: 78ch; margin-left: 0; }
+/* mais estreito que a seção, mas alinhado à esquerda com o restante dela */
+.secao .aviso { max-width: 78ch; margin-left: max(0px, (100% - var(--largura)) / 2); }
 
 /* ---------- 5. Como ajudamos ---------- */
 .ajuda {
