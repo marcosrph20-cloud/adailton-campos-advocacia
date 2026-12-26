@@ -40,7 +40,7 @@
 
 <!-- Ícones reutilizados no site -->
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-martelo" viewBox="0 0 48 48"><path d="M20 8l12 12M14 14l12 12M17 11l12 12M26 20L10 36a3 3 0 004 4l16-16M30 40h12"/></symbol>
+  <symbol id="i-martelo" viewBox="0 0 48 48"><path d="M21 15l8-8 12 12-8 8zM27 21L8 40M27 42h15"/></symbol>
   <symbol id="i-balanca" viewBox="0 0 48 48"><path d="M24 6v34M14 42h20M10 12h28M10 12l-6 14a6 6 0 0012 0zM38 12l-6 14a6 6 0 0012 0z"/></symbol>
   <symbol id="i-documento" viewBox="0 0 48 48"><path d="M12 6h18l8 8v28H12zM30 6v8h8M18 22h14M18 28h14M18 34h8"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l12 12M16 21h10"/></symbol>
@@ -48,6 +48,7 @@
   <symbol id="i-pausa" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M20 17v14M28 17v14"/></symbol>
   <symbol id="i-banco" viewBox="0 0 48 48"><path d="M6 18L24 7l18 11zM10 22v14M18 22v14M30 22v14M38 22v14M6 40h36"/></symbol>
   <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
@@ -67,9 +68,9 @@
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <ul>
         <li><a href="#inicio">Início</a></li>
-        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#atuacao">Atuação</a></li>
         <li><a href="#leiloes">Leilões</a></li>
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#como-ajudamos">Como ajudamos</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>
         <li><a href="#contato">Contato</a></li>
@@ -103,33 +104,15 @@
 
       <figure class="heroi__foto">
         <img src="img/heroi-leilao.jpg" alt="Martelo de leilão com uma pequena casa sobre a base, ao lado de uma balança da justiça" width="796" height="582" fetchpriority="high">
+        <span class="selo" aria-hidden="true"><img src="img/logo-monograma.png" alt="" width="184" height="160"></span>
       </figure>
     </div>
+
+    <svg class="onda onda--base" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="onda__fundo" d="M0 70C180 10 380 20 640 84S1160 120 1440 36V140H0z"/><path class="onda__linha" d="M0 70C180 10 380 20 640 84S1160 120 1440 36"/></svg>
   </section>
 
-  <!-- 2. SOBRE -->
-  <section class="secao secao--carvao" id="sobre" aria-labelledby="titulo-sobre">
-    <div class="sobre">
-      <figure class="sobre__retrato revelar">
-        <img src="img/adailton-campos.jpg" alt="Adailton Campos, advogado, ao telefone" width="375" height="376" loading="lazy">
-      </figure>
-
-      <div class="sobre__texto revelar">
-        <h2 id="titulo-sobre">Adailton Campos</h2>
-        <p class="sobre__cargo">Advogado em Direito Imobiliário, inscrito na OAB/MA sob o nº 19.931</p>
-        <p>Advogado com atuação em Direito Imobiliário, dedicado às questões que envolvem leilões de imóveis e à defesa de proprietários que enfrentam a retomada do imóvel por instituições financeiras.</p>
-        <p>Atua na advocacia desde 2019 e traz, de antes disso, experiência em órgãos públicos.</p>
-        <ul class="valores">
-          <li><strong>Leitura atenta</strong> de cada documento do procedimento, antes de qualquer orientação.</li>
-          <li><strong>Linguagem clara</strong>, para que você entenda sua situação e as alternativas possíveis.</li>
-          <li><strong>Sigilo</strong> sobre tudo o que for compartilhado no atendimento.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. ÁREAS DE ATUAÇÃO -->
-  <section class="secao" id="atuacao" aria-labelledby="titulo-atuacao">
+  <!-- 2. ÁREAS DE ATUAÇÃO -->
+  <section class="secao secao--carvao" id="atuacao" aria-labelledby="titulo-atuacao">
     <div class="cabecalho-secao revelar">
       <h2 id="titulo-atuacao">Áreas de atuação</h2>
       <p>Atuação concentrada em um tema: o imóvel que está sendo retomado ou levado a leilão.</p>
@@ -137,46 +120,60 @@
 
     <ul class="servicos">
       <li class="servico servico--destaque revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-martelo"/></svg>
-        <h3>Assessoria jurídica em leilões de imóveis</h3>
-        <p>Acompanhamento do proprietário em todas as fases do procedimento, da primeira notificação à realização do leilão.</p>
-        <a class="link-sublinhado" href="#contato" data-whatsapp>Falar sobre o meu caso</a>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-martelo"/></svg></span>
+        <div class="servico__texto">
+          <h3>Assessoria jurídica em leilões de imóveis</h3>
+          <p>Acompanhamento do proprietário em todas as fases do procedimento, da primeira notificação à realização do leilão.</p>
+          <a class="link-sublinhado" href="#contato" data-whatsapp>Falar sobre o meu caso</a>
+        </div>
       </li>
       <li class="servico revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-balanca"/></svg>
-        <h3>Leilão judicial e extrajudicial</h3>
-        <p>Análise do procedimento adotado e das regras que cada modalidade precisa cumprir.</p>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-balanca"/></svg></span>
+        <div class="servico__texto">
+          <h3>Leilão judicial e extrajudicial</h3>
+          <p>Análise do procedimento adotado e das regras que cada modalidade precisa cumprir.</p>
+        </div>
       </li>
       <li class="servico revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-documento"/></svg>
-        <h3>Análise de notificações</h3>
-        <p>Leitura da intimação ou notificação recebida, dos prazos e do que ela exige de você.</p>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-documento"/></svg></span>
+        <div class="servico__texto">
+          <h3>Análise de notificações</h3>
+          <p>Leitura da intimação ou notificação recebida, dos prazos e do que ela exige de você.</p>
+        </div>
       </li>
       <li class="servico revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-lupa"/></svg>
-        <h3>Possíveis irregularidades</h3>
-        <p>Verificação de intimações, prazos, editais e valores para identificar falhas no procedimento.</p>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-lupa"/></svg></span>
+        <div class="servico__texto">
+          <h3>Possíveis irregularidades</h3>
+          <p>Verificação de intimações, prazos, editais e valores para identificar falhas no procedimento.</p>
+        </div>
       </li>
       <li class="servico revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-escudo"/></svg>
-        <h3>Defesa dos direitos do proprietário</h3>
-        <p>Atuação para que as garantias previstas em lei e no contrato sejam respeitadas.</p>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+        <div class="servico__texto">
+          <h3>Defesa dos direitos do proprietário</h3>
+          <p>Atuação para que as garantias previstas em lei e no contrato sejam respeitadas.</p>
+        </div>
       </li>
       <li class="servico revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-pausa"/></svg>
-        <h3>Questionamento e suspensão</h3>
-        <p>Avaliação das medidas jurídicas cabíveis para questionar o leilão ou buscar sua suspensão.</p>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-pausa"/></svg></span>
+        <div class="servico__texto">
+          <h3>Questionamento e suspensão</h3>
+          <p>Avaliação das medidas jurídicas cabíveis para questionar o leilão ou buscar sua suspensão.</p>
+        </div>
       </li>
       <li class="servico revelar">
-        <svg class="servico__ico" aria-hidden="true"><use href="#i-banco"/></svg>
-        <h3>Retomada por instituições financeiras</h3>
-        <p>Orientação diante de bancos e financeiras em casos de inadimplência do financiamento.</p>
+        <span class="medalha"><svg aria-hidden="true"><use href="#i-banco"/></svg></span>
+        <div class="servico__texto">
+          <h3>Retomada por instituições financeiras</h3>
+          <p>Orientação diante de bancos e financeiras em casos de inadimplência do financiamento.</p>
+        </div>
       </li>
     </ul>
   </section>
 
-  <!-- 4. LEILÕES IMOBILIÁRIOS -->
-  <section class="secao secao--carvao" id="leiloes" aria-labelledby="titulo-leiloes">
+  <!-- 3. LEILÕES IMOBILIÁRIOS -->
+  <section class="secao" id="leiloes" aria-labelledby="titulo-leiloes">
     <div class="cabecalho-secao revelar">
       <h2 id="titulo-leiloes">Como um imóvel chega ao leilão</h2>
       <p>Quando as parcelas de um financiamento deixam de ser pagas, a instituição financeira pode iniciar a retomada do imóvel. Esse caminho segue regras legais, e cada etapa precisa ser cumprida corretamente.</p>
@@ -194,34 +191,80 @@
     </div>
 
     <h3 class="etapas__titulo revelar">As etapas do leilão extrajudicial</h3>
+    <div class="fita">
+    <svg class="fita__faixa" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"><path class="fita__borda" d="M260 12H72C24 12 24 200 72 200H928C976 200 976 400 928 400H72C24 400 24 600 72 600H928C976 600 976 788 928 788H740"/><path class="fita__corpo" d="M260 12H72C24 12 24 200 72 200H928C976 200 976 400 928 400H72C24 400 24 600 72 600H928C976 600 976 788 928 788H740"/></svg>
     <ol class="etapas">
       <li class="revelar">
         <span class="etapas__num" aria-hidden="true">1</span>
-        <h4>Atraso nas parcelas</h4>
-        <p>A inadimplência permite que o credor dê início à cobrança pelo cartório.</p>
+        <div class="etapas__item">
+          <span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-pausa"/></svg></span>
+          <div>
+            <h4>Atraso nas parcelas</h4>
+            <p>A inadimplência permite que o credor dê início à cobrança pelo cartório.</p>
+          </div>
+        </div>
       </li>
       <li class="revelar">
         <span class="etapas__num" aria-hidden="true">2</span>
-        <h4>Intimação pelo cartório</h4>
-        <p>O devedor é intimado a pagar o débito em atraso dentro do prazo legal.</p>
+        <div class="etapas__item">
+          <span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-documento"/></svg></span>
+          <div>
+            <h4>Intimação pelo cartório</h4>
+            <p>O devedor é intimado a pagar o débito em atraso dentro do prazo legal.</p>
+          </div>
+        </div>
       </li>
       <li class="revelar">
         <span class="etapas__num" aria-hidden="true">3</span>
-        <h4>Consolidação da propriedade</h4>
-        <p>Sem o pagamento, a propriedade pode ser registrada em nome do credor.</p>
+        <div class="etapas__item">
+          <span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-banco"/></svg></span>
+          <div>
+            <h4>Consolidação da propriedade</h4>
+            <p>Sem o pagamento, a propriedade pode ser registrada em nome do credor.</p>
+          </div>
+        </div>
       </li>
       <li class="revelar">
         <span class="etapas__num" aria-hidden="true">4</span>
-        <h4>Edital e leilões</h4>
-        <p>O imóvel é anunciado e levado a leilão, com regras de publicidade e de lance mínimo.</p>
+        <div class="etapas__item">
+          <span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-martelo"/></svg></span>
+          <div>
+            <h4>Edital e leilões</h4>
+            <p>O imóvel é anunciado e levado a leilão, com regras de publicidade e de lance mínimo.</p>
+          </div>
+        </div>
       </li>
     </ol>
+    </div>
 
     <p class="aviso revelar">Em cada etapa, a lei exige formalidades, como a forma da intimação e a comunicação das datas do leilão ao devedor. A falta de alguma delas pode ser questionada, mas isso só se confirma com a análise do caso. Este resumo é informativo e o procedimento pode variar conforme o contrato.</p>
   </section>
 
+  <!-- 4. SOBRE -->
+  <section class="secao secao--carvao" id="sobre" aria-labelledby="titulo-sobre">
+    <div class="sobre">
+      <div class="sobre__texto revelar">
+        <h2 id="titulo-sobre">Adailton Campos</h2>
+        <p class="sobre__cargo">Advogado em Direito Imobiliário, inscrito na OAB/MA sob o nº 19.931</p>
+        <p>Advogado com atuação em Direito Imobiliário, dedicado às questões que envolvem leilões de imóveis e à defesa de proprietários que enfrentam a retomada do imóvel por instituições financeiras.</p>
+        <p>Atua na advocacia desde 2019 e traz, de antes disso, experiência em órgãos públicos.</p>
+        <ul class="valores">
+          <li><strong>Leitura atenta</strong> de cada documento do procedimento, antes de qualquer orientação.</li>
+          <li><strong>Linguagem clara</strong>, para que você entenda sua situação e as alternativas possíveis.</li>
+          <li><strong>Sigilo</strong> sobre tudo o que for compartilhado no atendimento.</li>
+        </ul>
+      </div>
+
+      <figure class="sobre__retrato revelar">
+        <img src="img/adailton-campos.jpg" alt="Adailton Campos, advogado, ao telefone" width="375" height="376" loading="lazy">
+        <span class="selo" aria-hidden="true"><img src="img/logo-monograma.png" alt="" width="184" height="160" loading="lazy"></span>
+      </figure>
+    </div>
+  </section>
+
   <!-- 5. COMO PODEMOS AJUDAR -->
-  <section class="secao" id="como-ajudamos" aria-labelledby="titulo-ajuda">
+  <section class="secao secao--onda" id="como-ajudamos" aria-labelledby="titulo-ajuda">
+    <svg class="onda onda--topo" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path class="onda__fundo" d="M0 62C200 20 340 40 620 84S1180 40 1440 22V0H0z"/><path class="onda__linha" d="M0 62C200 20 340 40 620 84S1180 40 1440 22"/></svg>
     <div class="ajuda">
       <div class="ajuda__texto revelar">
         <h2 id="titulo-ajuda">Uma análise cuidadosa antes de qualquer decisão</h2>
@@ -235,11 +278,11 @@
       <aside class="documentos revelar" aria-labelledby="titulo-documentos">
         <h3 id="titulo-documentos">Se puder, tenha em mãos</h3>
         <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>A notificação ou intimação recebida</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>O contrato de financiamento</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>A matrícula atualizada do imóvel</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>O edital ou anúncio do leilão, se já existir</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Comprovantes de pagamentos feitos</li>
+          <li><span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-documento"/></svg></span><span>A notificação ou intimação recebida</span></li>
+          <li><span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-banco"/></svg></span><span>O contrato de financiamento</span></li>
+          <li><span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span><span>A matrícula atualizada do imóvel</span></li>
+          <li><span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-martelo"/></svg></span><span>O edital ou anúncio do leilão, se já existir</span></li>
+          <li><span class="medalha medalha--menor"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Comprovantes de pagamentos feitos</span></li>
         </ul>
         <p>Não tem todos? A análise começa pelo que você tiver.</p>
       </aside>
@@ -249,34 +292,34 @@
   <!-- 6. PERGUNTAS FREQUENTES -->
   <section class="secao secao--carvao" id="duvidas" aria-labelledby="titulo-duvidas">
     <div class="duvidas">
-      <div class="cabecalho-secao cabecalho-secao--lateral revelar">
+      <div class="cabecalho-secao revelar">
         <h2 id="titulo-duvidas">Perguntas frequentes</h2>
         <p>Respostas gerais para dúvidas comuns. A resposta para o seu caso depende da análise dos seus documentos.</p>
       </div>
 
       <div class="faq revelar">
         <details name="faq">
-          <summary>Recebi uma notificação do banco. Ainda posso fazer alguma coisa?</summary>
+          <summary><span class="medalha"><svg aria-hidden="true"><use href="#i-documento"/></svg></span><span class="faq__pergunta">Recebi uma notificação do banco. Ainda posso fazer alguma coisa?</span></summary>
           <div class="faq__resposta"><p>Em muitos casos, sim. A notificação costuma marcar o início de uma fase com prazos definidos em lei, como o prazo para pagar o débito em atraso. Entender o que ela diz e quais prazos estão correndo é o primeiro passo, e isso depende da leitura do documento.</p></div>
         </details>
         <details name="faq">
-          <summary>Meu imóvel já foi anunciado em leilão. Existe possibilidade de suspensão?</summary>
+          <summary><span class="medalha"><svg aria-hidden="true"><use href="#i-pausa"/></svg></span><span class="faq__pergunta">Meu imóvel já foi anunciado em leilão. Existe possibilidade de suspensão?</span></summary>
           <div class="faq__resposta"><p>Pode existir, a depender do caso. Se houver indícios de irregularidade no procedimento, por exemplo na intimação ou na comunicação das datas do leilão, é possível avaliar medidas judiciais para questioná-lo e pedir sua suspensão. A decisão cabe ao Judiciário e não há garantia de resultado.</p></div>
         </details>
         <details name="faq">
-          <summary>Posso questionar um leilão extrajudicial?</summary>
+          <summary><span class="medalha"><svg aria-hidden="true"><use href="#i-balanca"/></svg></span><span class="faq__pergunta">Posso questionar um leilão extrajudicial?</span></summary>
           <div class="faq__resposta"><p>Sim. Mesmo sem processo judicial, o leilão extrajudicial precisa seguir as regras da lei e do contrato. Se alguma delas não tiver sido observada, o procedimento pode ser questionado na Justiça.</p></div>
         </details>
         <details name="faq">
-          <summary>O banco precisa seguir algum procedimento antes de levar meu imóvel a leilão?</summary>
+          <summary><span class="medalha"><svg aria-hidden="true"><use href="#i-banco"/></svg></span><span class="faq__pergunta">O banco precisa seguir algum procedimento antes de levar meu imóvel a leilão?</span></summary>
           <div class="faq__resposta"><p>Sim. Na alienação fiduciária, por exemplo, a lei prevê a intimação do devedor para pagar o débito, a consolidação da propriedade e a realização dos leilões com regras de publicidade, comunicação e valores mínimos. O procedimento exato depende do contrato e da modalidade do leilão.</p></div>
         </details>
         <details name="faq">
-          <summary>Depois de receber uma notificação, quanto tempo tenho para procurar um advogado?</summary>
+          <summary><span class="medalha"><svg aria-hidden="true"><use href="#i-relogio"/></svg></span><span class="faq__pergunta">Depois de receber uma notificação, quanto tempo tenho para procurar um advogado?</span></summary>
           <div class="faq__resposta"><p>Quanto antes, melhor. Alguns prazos são curtos e, depois que terminam, certas alternativas podem deixar de existir. Não há um prazo único: ele depende da etapa em que o procedimento está.</p></div>
         </details>
         <details name="faq">
-          <summary>É possível identificar irregularidades no procedimento de leilão?</summary>
+          <summary><span class="medalha"><svg aria-hidden="true"><use href="#i-lupa"/></svg></span><span class="faq__pergunta">É possível identificar irregularidades no procedimento de leilão?</span></summary>
           <div class="faq__resposta"><p>Sim, pela análise dos documentos: notificações, certidões do cartório, matrícula do imóvel e edital. Nem todo procedimento tem irregularidades, e a análise serve justamente para verificar isso com segurança.</p></div>
         </details>
       </div>
@@ -284,7 +327,8 @@
   </section>
 
   <!-- 7. CONTATO -->
-  <section class="secao contato" id="contato" aria-labelledby="titulo-contato">
+  <section class="secao secao--onda contato" id="contato" aria-labelledby="titulo-contato">
+    <svg class="onda onda--topo onda--ouro" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path class="onda__fundo" d="M0 40C220 8 400 92 680 88S1180 6 1440 24V0H0z"/><path class="onda__linha" d="M0 40C220 8 400 92 680 88S1180 6 1440 24"/></svg>
     <div class="contato__painel revelar">
       <p class="selo-online"><strong>100% online</strong> WhatsApp e videochamada</p>
       <h2 id="titulo-contato">Converse sobre o seu caso</h2>
@@ -309,9 +353,9 @@
     <nav aria-label="Navegação do rodapé">
       <h2 class="rodape__titulo">Navegação</h2>
       <ul>
-        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#atuacao">Áreas de atuação</a></li>
         <li><a href="#leiloes">Leilões imobiliários</a></li>
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#como-ajudamos">Como ajudamos</a></li>
         <li><a href="#duvidas">Perguntas frequentes</a></li>
         <li><a href="#contato">Contato</a></li>
