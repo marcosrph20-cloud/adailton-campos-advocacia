@@ -372,6 +372,7 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 1.25rem 2rem;
   margin-bottom: 2.4rem;
 }
+.heroi__entenda { margin: 1.8rem 0 0; }
 .heroi__nota {
   margin: 1.6rem 0 0;
   font-size: .9rem;
@@ -440,6 +441,7 @@ img { max-width: 100%; height: auto; display: block; }
 .js .heroi__texto > :nth-child(3) { animation-delay: .3s; }
 .js .heroi__texto > :nth-child(4) { animation-delay: .45s; }
 .js .heroi__texto > :nth-child(5) { animation-delay: .6s; }
+.js .heroi__texto > :nth-child(6) { animation-delay: .7s; }
 
 @keyframes surgir { to { opacity: 1; } }
 @keyframes entrar { to { opacity: 1; transform: none; } }
