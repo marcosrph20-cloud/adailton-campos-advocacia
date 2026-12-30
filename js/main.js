@@ -39,6 +39,26 @@ const WHATSAPP_MENSAGEM =
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
+  /* ---------- Vídeo da abertura ---------- */
+  const video = document.querySelector("video.heroi__fundo");
+  if (video) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    } else {
+      const INICIO = 3.2; /* antes disso a estátua está fora de foco */
+      video.loop = false;
+      video.playbackRate = video.defaultPlaybackRate = 0.75;
+      video.addEventListener("timeupdate", function () {
+        video.classList.toggle("recomecando", video.duration - video.currentTime < 0.6);
+      });
+      video.addEventListener("ended", function () {
+        video.currentTime = INICIO;
+        video.play().catch(function () {});
+      });
+    }
+  }
+
   /* ---------- Títulos: palavras surgem uma a uma ---------- */
   function separarPalavras(titulo) {
     const palavras = [];

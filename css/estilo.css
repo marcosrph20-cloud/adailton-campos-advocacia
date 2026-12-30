@@ -387,19 +387,21 @@ img { max-width: 100%; height: auto; display: block; }
   height: var(--cena);
   margin: 0;
 }
-/* deslocada para a casa aparecer de um lado dele e a balança do outro */
+/* deslocado para a estátua aparecer ao lado dele */
 .heroi__fundo {
   position: absolute;
-  top: -4px; /* sobra para o desfoque não marcar as bordas */
-  left: -28%;
-  width: 128.6%;
+  top: 0;
+  left: -14%;
+  width: 114%;
   max-width: none;
-  height: calc(100% + 4px);
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 64%;
-  opacity: .5;
-  filter: contrast(.78) saturate(.65) blur(1px);
+  object-position: 50% 4%;
+  opacity: .8;
+  transition: opacity .6s linear;
 }
+/* some por um instante no fim, para o recomeço não dar um salto */
+.heroi__fundo.recomecando { opacity: 0; }
 .heroi__pessoa {
   position: absolute;
   left: 50%;
@@ -833,7 +835,7 @@ img { max-width: 100%; height: auto; display: block; }
   .marca__monograma { height: 40px; }
   .marca__nome { font-size: 1.05rem; }
   .heroi { --cena: clamp(420px, 60vh, 540px); padding-top: calc(var(--topo) + var(--cena) * .62); }
-  .heroi__fundo { left: -1%; width: 102%; object-position: 71% 50%; }
+  .heroi__fundo { left: 0; width: 100%; object-position: 3% 4%; }
   .heroi__acoes .btn { width: 100%; justify-content: center; }
   .modalidades { grid-template-columns: minmax(0, 1fr); }
   .medalha { width: 58px; height: 58px; }
