@@ -511,6 +511,25 @@ img { max-width: 100%; height: auto; display: block; }
 .valores strong { color: var(--marfim); font-weight: 600; }
 
 /* ---------- 3. Leilões ---------- */
+.leiloes__abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+.leiloes__abertura .cabecalho-secao { margin-bottom: 0; }
+.leiloes__abertura .cabecalho-secao p { margin-bottom: 0; }
+.leiloes__foto {
+  margin: 0;
+  overflow: hidden;
+  border: 5px solid var(--carvao-2);
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px var(--linha-forte), 0 22px 50px rgba(0, 0, 0, .55);
+}
+/* corte pela direita: a casa fica sempre inteira */
+.leiloes__foto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 0 50%; }
+
 .modalidades {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -826,7 +845,7 @@ img { max-width: 100%; height: auto; display: block; }
   .menu .btn { font-size: 1rem; padding: .9rem 1.4rem; }
   body.menu-aberto { overflow: hidden; }
 
-  .sobre, .ajuda { grid-template-columns: 1fr; }
+  .sobre, .ajuda, .leiloes__abertura { grid-template-columns: minmax(0, 1fr); }
   .sobre__fotos { width: 100%; max-width: 600px; margin: 2.5rem auto 0; }
 }
 
