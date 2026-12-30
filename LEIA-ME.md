@@ -9,7 +9,8 @@ Site de uma página só: `index.html`, `css/estilo.css` e `js/main.js`.
 | Número do WhatsApp (55 98 98448-7307) | `js/main.js`, constante `WHATSAPP_NUMERO` |
 | Mensagem inicial do WhatsApp | `js/main.js`, constante `WHATSAPP_MENSAGEM` |
 | Trajetória do advogado e OAB | `index.html`, seção Sobre |
-| Fotos do advogado (seção Sobre) | substituir `img/adailton-escritorio.jpg` e `img/adailton-bracos-cruzados.webp` (esta com fundo transparente) |
+| Foto do advogado na abertura | substituir `img/adailton-bracos-cruzados.webp` (fundo transparente) |
+| Fotos do advogado na seção Sobre | substituir `img/adailton-escritorio.jpg` e `img/adailton-campos.jpg` |
 
 ## Publicação
 

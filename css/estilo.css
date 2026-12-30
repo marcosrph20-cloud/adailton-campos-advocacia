@@ -301,20 +301,6 @@ img { max-width: 100%; height: auto; display: block; }
 .medalha--menor { width: 54px; height: 54px; }
 .medalha--menor svg { width: 25px; height: 25px; }
 
-/* Selo com o monograma */
-.selo {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border: 2px solid var(--ouro);
-  border-radius: 50%;
-  background: var(--breu);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .55), inset 0 0 0 4px var(--carvao-2);
-}
-.selo img { width: 54px; height: auto; }
-
 .cabecalho-secao { max-width: var(--largura); margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .cabecalho-secao h2,
 .ajuda h2,
@@ -375,7 +361,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .heroi__apoio strong { color: var(--marfim); font-weight: 600; }
 .heroi__apoio {
-  max-width: 58ch;
+  max-width: 555px;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   color: var(--pedra);
   margin-bottom: 2.4rem;
@@ -400,14 +386,14 @@ img { max-width: 100%; height: auto; display: block; }
   top: var(--topo);
   right: 0;
   bottom: 0;
-  width: 46%;
+  width: 50%;
   margin: 0;
 }
-.heroi__foto > img {
+.heroi__fundo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 38% 50%;
+  object-position: 36% 50%;
 }
 .heroi__foto::after {
   content: "";
@@ -415,7 +401,19 @@ img { max-width: 100%; height: auto; display: block; }
   inset: 0;
   background: linear-gradient(90deg, var(--breu), rgba(0, 0, 0, .35) 22%, rgba(0, 0, 0, .12) 50%);
 }
-.heroi__foto .selo { z-index: 1; top: 12%; right: max(var(--margem), calc((100vw - var(--largura)) / 2)); }
+/* recorte sem fundo, à frente da mesa; a onda cobre a base */
+.heroi__pessoa {
+  position: absolute;
+  z-index: 1;
+  right: -3%;
+  bottom: 0;
+  width: auto;
+  height: 80%;
+  max-width: 66%;
+  object-fit: contain;
+  object-position: 100% 100%;
+  filter: drop-shadow(-14px 10px 26px rgba(0, 0, 0, .45));
+}
 
 .js .heroi__foto {
   opacity: 0;
@@ -445,15 +443,15 @@ img { max-width: 100%; height: auto; display: block; }
 /* ---------- 2. Sobre ---------- */
 .sobre {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(2rem, 4.5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
   align-items: center;
 }
 /* duas fotos lado a lado, em alturas diferentes, unidas pela etiqueta */
 .sobre__fotos {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
   gap: 14px;
   align-items: end;
 }
@@ -467,13 +465,12 @@ img { max-width: 100%; height: auto; display: block; }
   box-shadow: 0 0 0 1px var(--linha-forte), 0 22px 50px rgba(0, 0, 0, .55);
 }
 .retrato img { width: 100%; height: 100%; object-fit: cover; }
-.retrato--principal { aspect-ratio: 5 / 6; }
+.retrato--principal { aspect-ratio: 824 / 736; }
 .retrato--lateral {
-  aspect-ratio: 1 / 2.1;
-  margin-bottom: 34px;
-  background: radial-gradient(ellipse 90% 60% at 50% 32%, #fff, var(--marfim) 60%, var(--pedra) 130%);
+  aspect-ratio: 1 / 2;
+  margin-bottom: 30px;
 }
-.retrato--lateral img { object-position: 52% 100%; }
+.retrato--lateral img { object-position: 55% 50%; }
 .sobre__etiqueta {
   position: absolute;
   right: 28px;
@@ -831,11 +828,11 @@ img { max-width: 100%; height: auto; display: block; }
     position: relative;
     top: auto;
     width: auto;
-    height: clamp(300px, 62vw, 520px);
+    height: clamp(330px, 64vw, 540px);
     margin: 2rem calc(var(--margem) * -1) 0;
   }
   .heroi__foto::after { background: linear-gradient(180deg, var(--breu), rgba(0, 0, 0, .15) 30%); }
-  .heroi__foto .selo { top: 14%; right: var(--margem); }
+  .heroi__pessoa { height: 94%; }
 
   .sobre, .ajuda { grid-template-columns: 1fr; }
   .sobre__fotos { width: 100%; max-width: 600px; margin: 2.5rem auto 0; }
@@ -850,8 +847,6 @@ img { max-width: 100%; height: auto; display: block; }
   .modalidades { grid-template-columns: minmax(0, 1fr); }
   .medalha { width: 58px; height: 58px; }
   .medalha svg { width: 28px; height: 28px; }
-  .selo { width: 76px; height: 76px; }
-  .selo img { width: 42px; }
 
   /* a fita vira uma faixa reta, com os números sobre ela */
   .fita__faixa, .etapas .medalha { display: none; }
@@ -875,7 +870,7 @@ img { max-width: 100%; height: auto; display: block; }
 
   .sobre__fotos { gap: 9px; }
   .retrato { border-width: 3px; border-radius: 18px; }
-  .retrato--lateral { margin-bottom: 26px; }
+  .retrato--lateral { aspect-ratio: 1 / 1.8; margin-bottom: 20px; }
   .sobre__etiqueta { right: 14px; bottom: -8px; padding: .5rem .9rem .5rem .55rem; font-size: .92rem; }
   .contato__painel { padding-top: 4.5rem; }
   .btn--grande { width: 100%; justify-content: center; padding: 1.1rem 1.2rem; }
