@@ -322,27 +322,23 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ---------- 1. Início ---------- */
 .heroi {
+  /* altura da cena; o texto começa sobre a parte já escurecida dela */
+  --cena: clamp(480px, 78vh, 740px);
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: min(820px, 100vh);
-  padding: calc(var(--topo) + 3rem) var(--margem) clamp(6.5rem, 12vw, 11rem);
+  padding: calc(var(--topo) + var(--cena) * .6) var(--margem) clamp(6rem, 11vw, 10rem);
   overflow: hidden;
   background: var(--breu);
-}
-.heroi__interno {
-  width: 100%;
-  max-width: var(--largura);
-  margin: 0 auto;
+  text-align: center;
 }
 
-.heroi__texto { position: relative; z-index: 2; width: 50%; max-width: 600px; }
+.heroi__texto { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; }
 .heroi h1 {
   font-size: clamp(2.35rem, 4.1vw, 3.65rem);
   line-height: 1.08;
   letter-spacing: -.015em;
   color: var(--marfim);
-  margin-bottom: 1.2rem;
+  margin-bottom: .9rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .75);
 }
 .heroi h1 .linha { display: block; }
 .heroi h1 em { white-space: nowrap; }
@@ -361,58 +357,64 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .heroi__apoio strong { color: var(--marfim); font-weight: 600; }
 .heroi__apoio {
-  max-width: 555px;
+  max-width: 74ch;
+  margin-left: auto;
+  margin-right: auto;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   color: var(--pedra);
-  margin-bottom: 2.4rem;
+  margin-bottom: 0;
 }
 .heroi__acoes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 1.25rem 2rem;
+  margin-bottom: 2.4rem;
 }
 .heroi__nota {
   margin: 1.6rem 0 0;
   font-size: .9rem;
   color: var(--pedra);
-  padding-left: 1rem;
-  border-left: 1px solid var(--ouro);
 }
 
-/* Foto da abertura: vai até a borda da tela e se funde ao preto do lado do texto */
+/* Cena da abertura: mesa ao fundo, apagada, e o advogado no centro */
 .heroi__foto {
   position: absolute;
   top: var(--topo);
+  left: 0;
   right: 0;
-  bottom: 0;
-  width: 50%;
+  height: var(--cena);
   margin: 0;
 }
+/* deslocada para a casa aparecer de um lado dele e a balança do outro */
 .heroi__fundo {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: -4px; /* sobra para o desfoque não marcar as bordas */
+  left: -28%;
+  width: 128.6%;
+  max-width: none;
+  height: calc(100% + 4px);
   object-fit: cover;
-  object-position: 36% 50%;
+  object-position: 50% 64%;
+  opacity: .5;
+  filter: contrast(.78) saturate(.65) blur(1px);
+}
+.heroi__pessoa {
+  position: absolute;
+  left: 50%;
+  top: -1%;
+  width: auto;
+  max-width: none;
+  height: 108%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, .28));
 }
 .heroi__foto::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--breu), rgba(0, 0, 0, .35) 22%, rgba(0, 0, 0, .12) 50%);
-}
-/* recorte sem fundo, à frente da mesa; a onda cobre a base */
-.heroi__pessoa {
-  position: absolute;
-  z-index: 1;
-  right: -3%;
-  bottom: 0;
-  width: auto;
-  height: 80%;
-  max-width: 66%;
-  object-fit: contain;
-  object-position: 100% 100%;
-  filter: drop-shadow(-14px 10px 26px rgba(0, 0, 0, .45));
+  inset: 0 0 -10%;
+  background: linear-gradient(180deg, transparent 34%, rgba(0, 0, 0, .55) 54%, rgba(0, 0, 0, .88) 72%, var(--breu) 90%);
 }
 
 .js .heroi__foto {
@@ -822,18 +824,6 @@ img { max-width: 100%; height: auto; display: block; }
   .menu .btn { font-size: 1rem; padding: .9rem 1.4rem; }
   body.menu-aberto { overflow: hidden; }
 
-  .heroi { display: block; min-height: 0; padding-bottom: 0; }
-  .heroi__texto { width: auto; max-width: 640px; }
-  .heroi__foto {
-    position: relative;
-    top: auto;
-    width: auto;
-    height: clamp(330px, 64vw, 540px);
-    margin: 2rem calc(var(--margem) * -1) 0;
-  }
-  .heroi__foto::after { background: linear-gradient(180deg, var(--breu), rgba(0, 0, 0, .15) 30%); }
-  .heroi__pessoa { height: 94%; }
-
   .sobre, .ajuda { grid-template-columns: 1fr; }
   .sobre__fotos { width: 100%; max-width: 600px; margin: 2.5rem auto 0; }
 }
@@ -842,7 +832,8 @@ img { max-width: 100%; height: auto; display: block; }
   :root { --topo: 68px; }
   .marca__monograma { height: 40px; }
   .marca__nome { font-size: 1.05rem; }
-  .heroi { padding-top: calc(var(--topo) + 1.75rem); }
+  .heroi { --cena: clamp(420px, 60vh, 540px); padding-top: calc(var(--topo) + var(--cena) * .62); }
+  .heroi__fundo { left: -1%; width: 102%; object-position: 71% 50%; }
   .heroi__acoes .btn { width: 100%; justify-content: center; }
   .modalidades { grid-template-columns: minmax(0, 1fr); }
   .medalha { width: 58px; height: 58px; }
